@@ -8,6 +8,7 @@ import { Catalog } from "@/components/sections/Catalog";
 import { Gallery } from "@/components/sections/Gallery";
 import { Testimonials } from "@/components/sections/Testimonials";
 import { Contact } from "@/components/sections/Contact";
+import { FAQ } from "@/components/sections/FAQ";
 
 /** Scroll to the section in the URL hash (e.g. /#contact) after first render. */
 function useScrollToHashOnLoad() {
@@ -43,6 +44,7 @@ export default function Home() {
       <Gallery />
       <About />
       <Testimonials />
+      <FAQ />
       <Contact />
       <Footer />
     </main>
