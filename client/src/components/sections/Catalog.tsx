@@ -292,7 +292,7 @@ export function Catalog() {
                   >
                     <img
                       src={displayImages[0]}
-                      alt={`${selectedCollection.name} in ${selectedFinish.name}`}
+                      alt={`${selectedCollection.name} cabinets in ${selectedFinish.name} - NC Cabinet Source, Hickory NC`}
                       className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
                       onError={() => setFailedImageIndices((prev) => new Set(prev).add(0))}
                     />
@@ -312,7 +312,7 @@ export function Catalog() {
                     >
                       <img
                         src={displayImages[0]}
-                        alt={`${selectedCollection.name} ${selectedFinish.name} - View 1`}
+                        alt={`${selectedCollection.name} ${selectedFinish.name} kitchen cabinets, view 1 - NC Cabinet Source, Hickory NC`}
                         className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
                         decoding="async"
                         onError={() => setFailedImageIndices((prev) => new Set(prev).add(0))}
@@ -333,7 +333,7 @@ export function Catalog() {
                         >
                           <img
                             src={src}
-                            alt={`${selectedCollection.name} ${selectedFinish.name} - View ${idx + 2}`}
+                            alt={`${selectedCollection.name} ${selectedFinish.name} kitchen cabinets, view ${idx + 2} - NC Cabinet Source, Hickory NC`}
                             className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
                             loading="lazy"
                             decoding="async"
@@ -412,7 +412,7 @@ export function Catalog() {
     </section>
 
     {/* Lightbox — rendered via portal directly on document.body so no parent layout can constrain it */}
-    {createPortal(
+    {typeof document !== "undefined" && createPortal(
       <AnimatePresence>
         {lightboxOpen && (
           <motion.div

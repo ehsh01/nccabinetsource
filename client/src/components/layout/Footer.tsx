@@ -12,13 +12,16 @@ export function Footer() {
             <div className="flex items-center gap-2">
               <img 
                 src={logoImg} 
-                alt="Cabinet Source" 
+                alt="NC Cabinet Source logo" 
                 className="h-12 w-auto object-contain" 
               />
             </div>
             <p className="text-gray-400 text-sm leading-relaxed">
               Manufacturing, selling, and installing high-quality cabinetry for over 25 years. 
               We bring your dream kitchen, bathroom, and outdoor spaces to life.
+            </p>
+            <p className="text-gray-400 text-sm leading-relaxed">
+              Serving Hickory, Newton, Conover, Morganton, Lenoir, Statesville and the Catawba Valley, NC.
             </p>
           </div>
 
@@ -80,6 +83,14 @@ export function Footer() {
                   className="hover:text-white transition-colors bg-transparent border-none p-0 cursor-pointer"
                 >
                   Reviews
+                </button>
+              </li>
+              <li>
+                <button 
+                  onClick={() => scrollToSection("#faq")}
+                  className="hover:text-white transition-colors bg-transparent border-none p-0 cursor-pointer"
+                >
+                  FAQ
                 </button>
               </li>
             </ul>

@@ -53,10 +53,10 @@ export function About() {
                 Cabinet making has always been more than a business for us; it’s a passion. It’s the careful selection of materials, the precision in every cut, and the satisfaction of seeing a space transformed into something both functional and beautiful. That passion is what carried us forward for decades, and it’s what inspired our next chapter.
               </p>
               <p>
-                Today, we’re proud to bring that same dedication, experience, and craftsmanship to our new Cabinet Source location in Hickory, North Carolina. While our footprint has expanded, our values remain exactly the same. Every cabinet is still designed with care, built with purpose, and finished with pride.
+                Today, we’re proud to bring that same dedication, experience, and craftsmanship to our new NC Cabinet Source location in Hickory, North Carolina. While our footprint has expanded, our values remain exactly the same. Every cabinet is still designed with care, built with purpose, and finished with pride.
               </p>
               <p className="font-medium text-gray-900 border-l-4 border-primary pl-4 italic">
-                "To our new customers in North Carolina: we’re honored to serve you and excited to bring over 25 years of proven craftsmanship, passion, and personal service to your homes. Welcome to Cabinet Source, where experience meets excellence, and every detail matters."
+                "To our new customers in North Carolina: we’re honored to serve you and excited to bring over 25 years of proven craftsmanship, passion, and personal service to your homes. Welcome to NC Cabinet Source, where experience meets excellence, and every detail matters."
               </p>
             </div>
           </div>

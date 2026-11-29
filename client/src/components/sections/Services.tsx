@@ -12,10 +12,11 @@ interface ServiceSectionProps {
   description: string;
   features: string[];
   image: string;
+  area: string;
   reversed?: boolean;
 }
 
-function ServiceSection({ id, title, subtitle, description, features, image, reversed }: ServiceSectionProps) {
+function ServiceSection({ id, title, subtitle, description, features, image, area, reversed }: ServiceSectionProps) {
   return (
     <section id={id} className="py-24 overflow-hidden">
       <div className="container mx-auto px-4">
@@ -55,6 +56,7 @@ function ServiceSection({ id, title, subtitle, description, features, image, rev
               <p className="text-gray-600 text-lg leading-relaxed mb-8">
                 {description}
               </p>
+              <p className="text-gray-700 font-medium mb-8">{area}</p>
 
               <ul className="space-y-4 mb-10">
                 {features.map((feature, idx) => (
@@ -102,6 +104,7 @@ export function Services() {
           "Fast Delivery Times"
         ]}
         image={kitchenBg}
+        area="Kitchen cabinets for homes in Hickory, Newton, Conover and across Catawba County, NC."
       />
       
       <ServiceSection 
@@ -117,6 +120,7 @@ export function Services() {
           "Soft-close doors and drawers"
         ]}
         image={bathBg}
+        area="Bathroom vanities for homes in Hickory, Morganton, Lenoir and the Catawba Valley."
       />
 
       <ServiceSection 
@@ -131,6 +135,7 @@ export function Services() {
           "Weather & UV Resistant"
         ]}
         image={outdoorBg}
+        area="Waterproof outdoor kitchen cabinets for patios across Hickory, Statesville, Lincolnton and Western North Carolina."
       />
     </div>
   );

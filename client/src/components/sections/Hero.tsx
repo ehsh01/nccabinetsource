@@ -20,12 +20,12 @@ export function Hero() {
           transition={{ duration: 0.8 }}
         >
           <h2 className="font-heading font-bold text-lg md:text-xl uppercase tracking-[0.2em] mb-4 text-primary/90">
-            Welcome to Cabinet Source
+            Welcome to NC Cabinet Source
           </h2>
           <h1 className="font-heading font-bold text-5xl md:text-7xl lg:text-8xl leading-tight mb-6 drop-shadow-lg">
-            Cabinets for <br/>
+            Kitchen Cabinets <br/>
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-white to-gray-300">
-              Your Kitchen
+              in Hickory, NC
             </span>
           </h1>
           <p className="font-light text-lg md:text-2xl text-gray-200 mb-10 max-w-2xl mx-auto leading-relaxed">

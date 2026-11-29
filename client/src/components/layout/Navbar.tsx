@@ -43,7 +43,7 @@ export function Navbar() {
         <Link href="/" className="flex items-center gap-2 group">
           <img 
             src={logoImg} 
-            alt="Cabinet Source" 
+            alt="NC Cabinet Source logo" 
             className="h-12 w-auto object-contain" 
           />
         </Link>
