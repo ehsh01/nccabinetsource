@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Check, Info, X, ChevronLeft, ChevronRight } from "lucide-react";
 
 // Fallback images when catalog images aren't loaded yet
-import placeholderKitchen from "@assets/generated_images/modern_luxury_kitchen_interior.png";
+import placeholderKitchen from "@assets/generated_images/modern_luxury_kitchen_interior.jpg";
 
 export interface Finish {
   id: string;
@@ -97,13 +97,13 @@ const collections: Collection[] = [
         imagePaths: ["oslo/white-1.jpg", "oslo/white-2.jpg", "oslo/white-3.jpg"],
       },
       { id: "oak", name: "Oak", color: "#D4A574", imagePaths: ["oslo/oak-1.jpg", "oslo/oak-2.jpg", "oslo/oak-3.jpg"] },
-      { id: "walnut", name: "Walnut", color: "#5C4033", imagePaths: ["oslo/walnut-1.png", "oslo/walnut-2.png", "oslo/walnut-3.png"] },
+      { id: "walnut", name: "Walnut", color: "#5C4033", imagePaths: ["oslo/walnut-1.jpg", "oslo/walnut-2.jpg", "oslo/walnut-3.jpg"] },
     ],
   },
 ];
 
-/** Timestamp cache-bust: each page load fetches fresh images (no stale cache) */
-const IMAGE_CACHE_BUST = Date.now();
+/** Static cache version: bump when catalog images are replaced */
+const IMAGE_CACHE_BUST = "2";
 
 function getImageSrc(path: string): string {
   return `/catalog/${path}?v=${IMAGE_CACHE_BUST}`;
@@ -117,6 +117,15 @@ export function Catalog() {
   const [lightboxIndex, setLightboxIndex] = useState(0);
 
   const images = selectedFinish.imagePaths.map((p) => getImageSrc(p));
+
+  useEffect(() => {
+    if (import.meta.env.DEV && failedImageIndices.size > 0) {
+      console.warn(
+        `[catalog] missing images for ${selectedCollection.id}/${selectedFinish.id}:`,
+        Array.from(failedImageIndices).map((i) => selectedFinish.imagePaths[i]),
+      );
+    }
+  }, [failedImageIndices, selectedCollection.id, selectedFinish]);
   const displayImages = images.map((src, i) =>
     failedImageIndices.has(i) ? placeholderKitchen : src
   );
@@ -305,6 +314,7 @@ export function Catalog() {
                         src={displayImages[0]}
                         alt={`${selectedCollection.name} ${selectedFinish.name} - View 1`}
                         className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                        decoding="async"
                         onError={() => setFailedImageIndices((prev) => new Set(prev).add(0))}
                       />
                       <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors duration-300" />
@@ -325,6 +335,8 @@ export function Catalog() {
                             src={src}
                             alt={`${selectedCollection.name} ${selectedFinish.name} - View ${idx + 2}`}
                             className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                            loading="lazy"
+                            decoding="async"
                             onError={() => setFailedImageIndices((prev) => new Set(prev).add(idx + 1))}
                           />
                           <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors duration-300" />
@@ -341,11 +353,6 @@ export function Catalog() {
                     {selectedCollection.name} — {selectedFinish.name}
                   </p>
                 </div>
-                {failedImageIndices.size > 0 && (
-                  <div className="bg-amber-100 text-amber-800 text-xs px-3 py-2 rounded-lg">
-                    Add images to catalog/
-                  </div>
-                )}
               </div>
             </div>
 

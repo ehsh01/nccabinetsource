@@ -36,7 +36,10 @@ function openMailtoComposer(values: z.infer<typeof formSchema>) {
 const formSchema = z.object({
   name: z.string().min(2, "Name must be at least 2 characters"),
   email: z.string().email("Invalid email address"),
-  phone: z.string().min(10, "Please enter a valid phone number"),
+  phone: z
+    .string()
+    .regex(/^[0-9()+\-.\s]+$/, "Please enter a valid phone number")
+    .refine((v) => v.replace(/\D/g, "").length >= 10, "Please enter a valid phone number"),
   message: z.string().min(10, "Message must be at least 10 characters"),
 });
 
