@@ -1,4 +1,5 @@
 import { Facebook, Instagram, Mail, MapPin, Phone } from "lucide-react";
+import { scrollToSection } from "@/lib/scrollToSection";
 import logoImg from "@assets/image_1765650186926.png";
 
 export function Footer() {
@@ -27,7 +28,7 @@ export function Footer() {
             <ul className="space-y-3 text-gray-400">
               <li>
                 <button 
-                  onClick={() => document.querySelector("#kitchens")?.scrollIntoView({ behavior: 'smooth' })}
+                  onClick={() => scrollToSection("#kitchens")}
                   className="hover:text-white transition-colors bg-transparent border-none p-0 cursor-pointer"
                 >
                   Kitchen Cabinets
@@ -35,7 +36,7 @@ export function Footer() {
               </li>
               <li>
                 <button 
-                  onClick={() => document.querySelector("#bathrooms")?.scrollIntoView({ behavior: 'smooth' })}
+                  onClick={() => scrollToSection("#bathrooms")}
                   className="hover:text-white transition-colors bg-transparent border-none p-0 cursor-pointer"
                 >
                   Bathroom Vanities
@@ -43,7 +44,7 @@ export function Footer() {
               </li>
               <li>
                 <button 
-                  onClick={() => document.querySelector("#outdoors")?.scrollIntoView({ behavior: 'smooth' })}
+                  onClick={() => scrollToSection("#outdoors")}
                   className="hover:text-white transition-colors bg-transparent border-none p-0 cursor-pointer"
                 >
                   Outdoor Kitchens
@@ -51,7 +52,7 @@ export function Footer() {
               </li>
               <li>
                 <button 
-                  onClick={() => document.querySelector("#collections")?.scrollIntoView({ behavior: 'smooth' })}
+                  onClick={() => scrollToSection("#catalog")}
                   className="hover:text-white transition-colors bg-transparent border-none p-0 cursor-pointer"
                 >
                   Collections
@@ -59,7 +60,7 @@ export function Footer() {
               </li>
               <li>
                 <button 
-                  onClick={() => document.querySelector("#gallery")?.scrollIntoView({ behavior: 'smooth' })}
+                  onClick={() => scrollToSection("#gallery")}
                   className="hover:text-white transition-colors bg-transparent border-none p-0 cursor-pointer"
                 >
                   Gallery
@@ -67,7 +68,7 @@ export function Footer() {
               </li>
               <li>
                 <button 
-                  onClick={() => document.querySelector("#about")?.scrollIntoView({ behavior: 'smooth' })}
+                  onClick={() => scrollToSection("#about")}
                   className="hover:text-white transition-colors bg-transparent border-none p-0 cursor-pointer"
                 >
                   About Us
@@ -75,7 +76,7 @@ export function Footer() {
               </li>
               <li>
                 <button 
-                  onClick={() => document.querySelector("#testimonials")?.scrollIntoView({ behavior: 'smooth' })}
+                  onClick={() => scrollToSection("#testimonials")}
                   className="hover:text-white transition-colors bg-transparent border-none p-0 cursor-pointer"
                 >
                   Reviews
@@ -131,10 +132,6 @@ export function Footer() {
 
         <div className="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-gray-500">
           <p>&copy; {new Date().getFullYear()} NC Cabinet Source. All rights reserved.</p>
-          <div className="flex gap-6">
-            <a href="#" className="hover:text-white transition-colors">Privacy Policy</a>
-            <a href="#" className="hover:text-white transition-colors">Terms of Service</a>
-          </div>
         </div>
       </div>
     </footer>

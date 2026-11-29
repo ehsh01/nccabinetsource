@@ -1,9 +1,9 @@
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Check } from "lucide-react";
-import bathBg from "@assets/generated_images/modern_luxury_bathroom_vanity.png";
-import outdoorBg from "@assets/generated_images/outdoor_kitchen_with_cabinets.png";
-import kitchenBg from "@assets/generated_images/modern_luxury_kitchen_interior.png"; // Reusing for consistency, or ideally a different kitchen shot
+import bathBg from "@assets/generated_images/modern_luxury_bathroom_vanity.jpg";
+import outdoorBg from "@assets/generated_images/outdoor_kitchen_with_cabinets.jpg";
+import kitchenBg from "@assets/generated_images/modern_luxury_kitchen_interior.jpg"; // Reusing for consistency, or ideally a different kitchen shot
 
 interface ServiceSectionProps {
   id: string;
@@ -32,6 +32,8 @@ function ServiceSection({ id, title, subtitle, description, features, image, rev
               <img 
                 src={image} 
                 alt={title} 
+                loading="lazy"
+                decoding="async"
                 className="object-cover w-full h-full transition-transform duration-700 group-hover:scale-105"
               />
               <div className="absolute inset-0 bg-black/10 group-hover:bg-black/0 transition-colors duration-500" />

@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
-import heroBg from "@assets/generated_images/modern_luxury_kitchen_interior.png";
+import heroBg from "@assets/generated_images/modern_luxury_kitchen_interior.jpg";
 
 export function Hero() {
   return (

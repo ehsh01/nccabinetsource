@@ -1,21 +1,37 @@
-import { Card, CardContent } from "@/components/ui/card";
-import { AlertCircle } from "lucide-react";
+import { Helmet } from "react-helmet-async";
+import { Link } from "wouter";
+import { Navbar } from "@/components/layout/Navbar";
+import { Footer } from "@/components/layout/Footer";
+import { Button } from "@/components/ui/button";
 
 export default function NotFound() {
   return (
-    <div className="min-h-screen w-full flex items-center justify-center bg-gray-50">
-      <Card className="w-full max-w-md mx-4">
-        <CardContent className="pt-6">
-          <div className="flex mb-4 gap-2">
-            <AlertCircle className="h-8 w-8 text-red-500" />
-            <h1 className="text-2xl font-bold text-gray-900">404 Page Not Found</h1>
+    <>
+      <Helmet>
+        <title>Page not found | NC Cabinet Source</title>
+        <meta name="robots" content="noindex" />
+      </Helmet>
+      <main className="min-h-screen font-sans flex flex-col">
+        <Navbar />
+        <section className="flex-1 flex items-center justify-center bg-slate-900 pt-36 pb-24 px-4">
+          <div className="text-center max-w-xl">
+            <p className="text-primary font-semibold uppercase tracking-wide mb-3">404</p>
+            <h1 className="text-3xl md:text-5xl font-heading font-bold text-white mb-4">Page not found</h1>
+            <p className="text-gray-300 text-lg mb-8">
+              Sorry, we couldn't find that page. Browse our cabinets or get in touch for a free layout.
+            </p>
+            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+              <Link href="/">
+                <Button className="bg-primary hover:bg-primary/90 text-white font-bold px-8 py-6">Back to home</Button>
+              </Link>
+              <a href="/#contact">
+                <Button variant="outline" className="font-bold px-8 py-6 bg-transparent text-white border-white/40 hover:bg-white/10 hover:text-white">Contact us</Button>
+              </a>
+            </div>
           </div>
-
-          <p className="mt-4 text-sm text-gray-600">
-            Did you forget to add the page to the router?
-          </p>
-        </CardContent>
-      </Card>
-    </div>
+        </section>
+        <Footer />
+      </main>
+    </>
   );
 }

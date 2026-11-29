@@ -1,4 +1,5 @@
 import { Link } from "wouter";
+import { scrollToSection } from "@/lib/scrollToSection";
 import { useState, useEffect } from "react";
 import { Menu, X, Phone, Mail } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -55,10 +56,7 @@ export function Navbar() {
               href={link.href}
               onClick={(e) => {
                 e.preventDefault();
-                const element = document.querySelector(link.href);
-                if (element) {
-                  element.scrollIntoView({ behavior: 'smooth' });
-                }
+                scrollToSection(link.href);
               }}
               className={cn(
                 "text-sm font-medium uppercase tracking-wide hover:text-primary transition-colors cursor-pointer",
@@ -75,10 +73,7 @@ export function Navbar() {
           <Button 
             className="hidden md:flex bg-primary hover:bg-primary/90 text-white rounded-full px-6"
             onClick={() => {
-              const element = document.querySelector("#contact");
-              if (element) {
-                element.scrollIntoView({ behavior: 'smooth' });
-              }
+              scrollToSection("#contact");
             }}
           >
             Get a Free Layout
@@ -104,10 +99,7 @@ export function Navbar() {
                 onClick={(e) => {
                   e.preventDefault();
                   setIsMobileMenuOpen(false);
-                  const element = document.querySelector(link.href);
-                  if (element) {
-                    element.scrollIntoView({ behavior: 'smooth' });
-                  }
+                  scrollToSection(link.href);
                 }}
                 className="text-lg font-medium text-white/90 py-2 border-b border-slate-800 hover:text-primary text-left block"
               >
@@ -118,10 +110,7 @@ export function Navbar() {
               className="w-full mt-4"
               onClick={() => {
                 setIsMobileMenuOpen(false);
-                const element = document.querySelector("#contact");
-                if (element) {
-                  element.scrollIntoView({ behavior: 'smooth' });
-                }
+                scrollToSection("#contact");
               }}
             >
               Get a Free Layout

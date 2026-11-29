@@ -1,34 +1,50 @@
+import { useEffect } from "react";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { Hero } from "@/components/sections/Hero";
 import { Services } from "@/components/sections/Services";
-import { ProductCatalog } from "@/components/sections/ProductCatalog";
 import { About } from "@/components/sections/About";
 import { Catalog } from "@/components/sections/Catalog";
 import { Gallery } from "@/components/sections/Gallery";
 import { Testimonials } from "@/components/sections/Testimonials";
 import { Contact } from "@/components/sections/Contact";
-import { Helmet } from "react-helmet-async";
+
+/** Scroll to the section in the URL hash (e.g. /#contact) after first render. */
+function useScrollToHashOnLoad() {
+  useEffect(() => {
+    const hash = window.location.hash;
+    if (!hash || hash.length < 2) return;
+    let id: string;
+    try {
+      id = decodeURIComponent(hash.slice(1));
+    } catch {
+      return;
+    }
+    const scroll = () => document.getElementById(id)?.scrollIntoView({ behavior: "auto", block: "start" });
+    // Wait for layout/images to settle, then re-apply once in case content shifted.
+    const t1 = window.setTimeout(scroll, 300);
+    const t2 = window.setTimeout(scroll, 1200);
+    return () => {
+      window.clearTimeout(t1);
+      window.clearTimeout(t2);
+    };
+  }, []);
+}
 
 export default function Home() {
+  useScrollToHashOnLoad();
+
   return (
-    <>
-      <Helmet>
-        <title>NC Cabinet Source | Kitchen, Bath & Outdoor Cabinets</title>
-        <meta name="description" content="Quality Solid Maple Doors, industry leading 3/4 box frame boxes. High Quality, All wood cabinets with Fast Delivery Times." />
-      </Helmet>
-      
-      <main className="min-h-screen font-sans">
-        <Navbar />
-        <Hero />
-        <Services />
-        <Catalog />
-        <Gallery />
-        <About />
-        <Testimonials />
-        <Contact />
-        <Footer />
-      </main>
-    </>
+    <main className="min-h-screen font-sans">
+      <Navbar />
+      <Hero />
+      <Services />
+      <Catalog />
+      <Gallery />
+      <About />
+      <Testimonials />
+      <Contact />
+      <Footer />
+    </main>
   );
 }
